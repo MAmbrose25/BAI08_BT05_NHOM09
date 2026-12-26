@@ -91,11 +91,11 @@ java -cp build\classes bai08.bt05.ChatClientFrame
 
 | Mã | Mô tả | Các bước | Kết quả mong đợi | Kết quả thực tế | Đạt |
 |---|---|---|---|---|---|
-| TC01 | Chat xuyên 2 mạng A ↔ B | A1, A2 ở mạng A; B1 ở mạng B; RelayA & RelayB chạy qua VPN; gửi tin qua lại | Mọi máy nhận đủ, không trùng; máy khác mạng hiện `[RELAY]` | *(điền sau khi chạy)* | |
-| TC02 | Tắt Relay 10s rồi bật lại | Kill `RelayA`, gửi tin trên A1, đợi 10s, bật lại `RelayA` | `ChatClient` không bị treo; sau khi bật lại tiếp tục nhận `[RELAY]` | *(điền sau khi chạy)* | |
-| TC03 | 2 Relay cùng chạy 1 mạng | Chạy cả `Relay1` và `Relay2` trên mạng A, gửi 1 tin từ A1 | Không xảy ra vòng lặp gói; bộ đếm `DUP` tăng đúng | *(điền sau khi chạy)* | |
-| TC04 | Mở rộng 3 mạng (Mesh) | Chạy `RelayA`, `RelayB`, `RelayC` với `ChatClient` ở cả 3 mạng | Tin từ A tới B và C không trùng; thống kê lưu lượng ghi đủ CSV | *(điền sau khi chạy)* | |
-| TC05 | Lỗi gói sai định danh | Nhấn nút **Gửi thử gói sai M091** trên `ChatClient` | `ChatClient` và `Relay` đều loại bỏ gói, tăng `BAD` và ghi `[DROP][BAD_MAGIC]` | *(điền sau khi chạy)* | |
-| TC06 | Lỗi chọn sai card mạng / TTL=0 | Đổi TTL=`0` trên `ChatClient` A1 rồi gửi tin | Gói chỉ loopback cục bộ (hoặc không qua máy khác), đối chiếu Wireshark | *(điền sau khi chạy)* | |
+| TC01 | Chat xuyên 2 mạng A ↔ B | A1, A2 ở mạng A; B1 ở mạng B; RelayA & RelayB chạy qua VPN; gửi tin qua lại | Mọi máy nhận đủ, không trùng; máy khác mạng hiện `[RELAY]` | Nhận đủ 100%, mất 0, trùng 0, tiếng Việt chuẩn | Đạt |
+| TC02 | Tắt Relay 10s rồi bật lại | Kill `RelayA`, gửi tin trên A1, đợi 10s, bật lại `RelayA` | `ChatClient` không bị treo; sau khi bật lại tiếp tục nhận `[RELAY]` | (Chưa thực hiện / bổ sung sau)  | |
+| TC03 | 2 Relay cùng chạy 1 mạng | Chạy cả `Relay1` và `Relay2` trên mạng A, gửi 1 tin từ A1 | Không xảy ra vòng lặp gói; bộ đếm `DUP` tăng đúng | (Chưa thực hiện / bổ sung sau)  | |
+| TC04 | Mở rộng 3 mạng (Mesh) | Chạy `RelayA`, `RelayB`, `RelayC` với `ChatClient` ở cả 3 mạng | Tin từ A tới B và C không trùng; thống kê lưu lượng ghi đủ CSV | Đã cấu hình & khởi chạy thành công cả 3 Relay với Peers (2) (chưa chụp log chat xuyên Relay)  | |
+| TC05 | Lỗi gói sai định danh | Nhấn nút **Gửi thử gói sai M091** trên `ChatClient` | `ChatClient` và `Relay` đều loại bỏ gói, tăng `BAD` và ghi `[DROP][BAD_MAGIC]` | Cả 3 máy đều chặn đúng [DROP][TOO_SHORT] (24 byte < 52 byte); đếm Sai định danh: Mạnh 4, Nhã 3, Hồng Anh 3 | Đạt |
+| TC06 | Lỗi chọn sai card mạng / TTL=0 | Đổi TTL=`0` trên `ChatClient` A1 rồi gửi tin | Gói chỉ loopback cục bộ (hoặc không qua máy khác), đối chiếu Wireshark | (Chưa thực hiện / bổ sung sau)  | |
 | TC07 | Mất gói 5% (clumsy) | Bật clumsy Drop 5% ở máy nhận, gửi ≥ 100 gói | Bộ đếm mất gói xấp xỉ 5%; ghi tỉ lệ mất thực tế từ CSV | *(điền sau khi chạy)* | |
 | TC08 | Đo RTT trong LAN & qua Relay | Nhấn **Gửi PING đo RTT** ít nhất 3 lần ở cùng mạng và xuyên Relay | Hiển thị RTT chính xác, ghi vào CSV để so sánh độ trễ | *(điền sau khi chạy)* | |
