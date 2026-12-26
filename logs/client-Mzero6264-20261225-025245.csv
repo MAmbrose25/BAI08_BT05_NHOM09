@@ -1,0 +1,3 @@
+event,seq,origin_id,send_ms,recv_ms,rtt_ms,lost_detected
+SEND_PING,1,1a60050a-578e-482d-8614-7452522471c4,1798141999140,0,-1,0
+SEND_MSG,2,1a60050a-578e-482d-8614-7452522471c4,1798142009139,0,-1,0

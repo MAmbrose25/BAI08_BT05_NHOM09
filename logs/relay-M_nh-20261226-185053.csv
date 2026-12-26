@@ -1,0 +1,3 @@
+time_ms,lan_rx_pkts,lan_rx_bytes,wan_tx_pkts,wan_tx_bytes,wan_rx_pkts,wan_rx_bytes,lan_tx_pkts,lan_tx_bytes,dup_dropped,bad_dropped
+1798285863813,0,0,0,0,0,0,0,0,0,0
+1798285863920,0,0,0,0,0,0,0,0,0,0

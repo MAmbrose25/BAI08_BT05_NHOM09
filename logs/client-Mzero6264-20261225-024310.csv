@@ -1,0 +1,3 @@
+event,seq,origin_id,send_ms,recv_ms,rtt_ms,lost_detected
+RECV_MSG,1,ad67c49e-1a8c-474e-ba51-7e8c5ce0afad,1798141398164,1798141398166,-1,0
+SEND_MSG,1,1528a579-15ca-4f05-bd3c-545e777016a7,1798141403027,0,-1,0

@@ -1,0 +1,2 @@
+event,seq,origin_id,send_ms,recv_ms,rtt_ms,lost_detected
+SEND_MSG,4,6579fa67-3e5c-41f4-92fe-5fafdfda1050,1798285180594,0,-1,0
